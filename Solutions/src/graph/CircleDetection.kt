@@ -1,12 +1,15 @@
 package graph
 
-// This works for an undirected graph only
-// Time & space O(V + E)
-fun hasCycle(current: Int, visited: BooleanArray, parent: Int, adj: List<List<Int>>): Boolean {
+/**
+ * This works for an undirected graph only
+ * Time O(V + E)
+ * Space O(V)
+ */
+fun hasCycleForUndirectedGraph(current: Int, visited: BooleanArray, parent: Int, adj: List<List<Int>>): Boolean {
     visited[current] = true
     for (neighbor in adj[current]) {
         if (!visited[neighbor]) {
-            if (hasCycle(neighbor, visited, current, adj)) return true
+            if (hasCycleForUndirectedGraph(neighbor, visited, current, adj)) return true
         } else if (neighbor != parent) {
             return true
         }
@@ -16,9 +19,10 @@ fun hasCycle(current: Int, visited: BooleanArray, parent: Int, adj: List<List<In
 
 /**
  * The below solution works on a directed graph only
- * Time & space O(V + E)
+ * Time O(V + E)
+ * Space O(V)
  */
-fun containsCycle(adj: List<List<Int>>): Boolean {
+fun hasCycleForDirectedGraph(adj: List<List<Int>>): Boolean {
     val state = IntArray(adj.size)
 
     for (node in adj.indices) {
