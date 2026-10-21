@@ -1,1 +1,1 @@
-Leetcode solutions https://leetcode.com/u/JamesTheCodeMonkey/
+Repository for Leetcode solutions 
