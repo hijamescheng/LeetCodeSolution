@@ -32,3 +32,8 @@ fun totalWaitTime(n: Int, m: Int, times: List<Int>): Int {
 fun main() {
     println(totalWaitTime(2, 4, listOf(4, 5)))
 }
+
+fun mostBooked(n: Int, meetings: Array<IntArray>): Int {
+    val roomCount = IntArray(n)
+
+}
