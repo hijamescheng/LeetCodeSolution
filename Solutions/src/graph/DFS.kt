@@ -3,6 +3,7 @@ package graph
 /**
  * This function is used to find all path in a graph from [startNode]
  * this function assumes the graph does not have a circle
+ * DFS with backtracking
  */
 fun findAllPathsForNode(edges: Array<IntArray>, n: Int, startNode: Int): List<List<Int>> {
     val adj = Array(n) { mutableListOf<Int>() }
