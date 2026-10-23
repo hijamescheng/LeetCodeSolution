@@ -18,7 +18,7 @@ class Solution {
         if (root == null) return Pair(0, null)
         val left = depthAndAncestor(root.left)
         val right = depthAndAncestor(root.right)
-        
+
         if (left.first > right.first) {
             return Pair(left.first + 1, left.second)
         }
