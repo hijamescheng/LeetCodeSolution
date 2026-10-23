@@ -4,9 +4,8 @@ import util.TreeNode
 
 class Solution {
     /**
-     * Since it is a binary search tree, we could take advance its property
-     * and recursively search for the lowerest common ancestor till
-     * the current node value is in
+     * Because it is a BST, the moment p and q split by current node, we've found
+     * lowest common ancestor of p and q
      */
     fun lowestCommonAncestor(root: TreeNode?, p: TreeNode?, q: TreeNode?): TreeNode? {
         if (root == null) return null
