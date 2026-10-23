@@ -21,7 +21,7 @@ class Solution {
             val leftScore = scoreOfSubtree(root.left)
             val rightScore = scoreOfSubtree(root.right)
 
-            val currentScore = if (root!!.`val` == p!!.`val` || root!!.`val` == q!!.`val`) {
+            val currentScore = if (root.`val` == p!!.`val` || root.`val` == q!!.`val`) {
                 1
             } else {
                 0
