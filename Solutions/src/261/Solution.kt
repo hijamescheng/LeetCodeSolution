@@ -5,6 +5,7 @@ class Solution {
     // 1. [number of edges] = [number of nodes] - 1
     // 2. The graph has no circles
     // 3. All the nodes should be connected
+    // Time & space complexity: O(V + E)
     fun validTree(n: Int, edges: Array<IntArray>): Boolean {
         // check the number of edges = number of nodes - 1
         if (edges.size != n - 1) return false
