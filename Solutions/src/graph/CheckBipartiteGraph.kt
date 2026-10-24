@@ -11,6 +11,8 @@ class CheckBipartiteGraph {
      * - we also keep track of the color we have already painted on each node so we dont paint it again
      * - we paint neigbouring node's with the opposite color of the current node, if we ever find a neighbouring
      *   node has already been painted and has the same color of the current node, this is not a bipartite graph
+     *
+     *   This algorithm has a time complexity of O(V + E) and space complexity of O(V) 
      */
     fun isBipartite(graph: Array<IntArray>): Boolean {
         val n = graph.size
