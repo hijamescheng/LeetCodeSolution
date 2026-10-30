@@ -1,7 +1,7 @@
 package `540`
 
 class Solution {
-    
+
     // The give array must be of odd size
     // Whenever we find a value in the array, we check if it is equal to its previous or item after it
     // if so, we then check which section have odd length and continue binary search on that section.
