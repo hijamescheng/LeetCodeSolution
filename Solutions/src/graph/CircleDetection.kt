@@ -41,7 +41,7 @@ fun hasCycle(current: Int, state: IntArray, adj: List<List<Int>>): Boolean {
     // 1 = currently visiting
     if (state[current] == 1) return true
 
-    // 2 = already fully explored
+    // Solutions.2 = already fully explored
     if (state[current] == 2) return false
 
     state[current] = 1

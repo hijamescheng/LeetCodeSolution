@@ -1,7 +1,7 @@
 package binarySearch
 
 class SearchInRotatedSortedArray {
-    // Leetcode #33
+    // Leetcode #Solutions.33
     fun search(nums: IntArray, target: Int): Int {
         var l = 0
         var r = nums.size - 1

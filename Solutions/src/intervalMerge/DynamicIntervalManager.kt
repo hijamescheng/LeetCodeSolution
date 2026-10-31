@@ -18,7 +18,7 @@ class DynamicIntervalManager {
             e = maxOf(e, floorEntry.value)
         }
 
-        // 2. Iterate through all subsequent intervals starting at or after 's'
+        // Solutions.2. Iterate through all subsequent intervals starting at or after 's'
         // and merge any that overlap or touch our expanded interval [s, e)
         val iterator = map.tailMap(s).entries.iterator()
         while (iterator.hasNext()) {
@@ -32,7 +32,7 @@ class DynamicIntervalManager {
             }
         }
 
-        // 3. Insert the newly merged interval
+        // Solutions.3. Insert the newly merged interval
         map[s] = e
     }
 

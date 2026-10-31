@@ -13,7 +13,7 @@ class TopologicalSort {
     ): List<Int> {
         val adj = Array(n) { mutableListOf<Int>() }
         val indegree = IntArray(n)
-
+        
         // Build graph
         for ((from, to) in edges) {
             adj[from].add(to)

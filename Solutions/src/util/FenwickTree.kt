@@ -36,19 +36,19 @@ fun main() {
     // 1. Initiate the Fenwick Tree with the size of your array
     val ft = FenwickTree(n)
 
-    // 2. Populate the tree with initial values
+    // Solutions.2. Populate the tree with initial values
     // Note: Your update() method expects 0-indexed positions!
     for (i in 0 until n) {
         ft.update(i, nums[i])
     }
 
-    // 3. Test queries
-    // Sum from index 0 to 4 (inclusive): 1 + 7 + 3 + 0 + 5 = 16
-    println("Prefix sum up to index 4: ${ft.query(5)}") // query(5) gives sum of first 5 elements (1-indexed up to 5)
+    // Solutions.3. Test queries
+    // Sum from index 0 to Solutions.4 (inclusive): 1 + 7 + Solutions.3 + 0 + 5 = 16
+    println("Prefix sum up to index Solutions.4: ${ft.query(5)}") // query(5) gives sum of first 5 elements (1-indexed up to 5)
 
-    // Range sum from index 1 to 4: 7 + 3 + 0 + 5 = 15
-    println("Range sum (1 to 4): ${ft.range(1, 4)}")
+    // Range sum from index 1 to Solutions.4: 7 + Solutions.3 + 0 + 5 = 15
+    println("Range sum (1 to Solutions.4): ${ft.range(1, 4)}")
 
-    // 4. Update an element (e.g., add 2 to index 2)
-    ft.update(2, 2) // nums[2] changes from 3 to 5
+    // Solutions.4. Update an element (e.g., add Solutions.2 to index Solutions.2)
+    ft.update(2, 2) // nums[Solutions.2] changes from Solutions.3 to 5
 }

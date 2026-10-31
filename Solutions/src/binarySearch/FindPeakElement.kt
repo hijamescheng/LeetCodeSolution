@@ -1,7 +1,7 @@
 package binarySearch
 
 class FindPeakElement {
-    // Leetcode #162
+    // Leetcode #Solutions.162
     // simply compare the mid value to the value after it
     // if it is going uphill, then the peak value is on its right
     // otherwise, it is on its left including itself
