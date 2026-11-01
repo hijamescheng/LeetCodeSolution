@@ -1,28 +1,34 @@
 package kmp
 
 class ShortestPalindrome {
-    // This algorithm uses KMP to find the longest palindromic prefix
-    fun shortestPalindrome(s: String): String {
-        if (s == "") return s
 
-        val newStr = s + "#" + s.reversed()
-        var i = 1
-        val dp = IntArray(newStr.length)
-        var len = 0
-        while (i < newStr.length) {
-            if (newStr[i] == newStr[len]) {
-                dp[i] = ++ len
-                i ++
-            } else {
-                if (len != 0) {
-                    len = dp[len - 1]
-                } else {
-                    dp[i] = 0
-                    i++
-                }
+    // This algorithm uses KMP to find the longest palindromic prefix
+    // We first transform the input string into s + "#" + s.reversed()
+    // then build a lps array with KMP algorithm, the last value in the lsp array is the length of
+    // longest palindromic prefix of the original string.
+    fun shortestPalindrome(s: String): String {
+        val transformedStr = s + "#" + s.reversed()
+        val lps = buildLps(transformedStr)
+        val longestPrefix = lps[lps.lastIndex]
+        val stringToInsert = s.substring(longestPrefix).reversed()
+        return stringToInsert + s
+    }
+
+    fun buildLps(s: String) : IntArray {
+        val lps = IntArray(s.length)
+        var previousLen = 0
+        for (i in 1 until s.length) {
+            while (previousLen > 0 && s[i] != s[previousLen]) {
+                previousLen = lps[previousLen-1]
             }
+
+            if (s[i] == s[previousLen]) {
+                previousLen ++
+            }
+
+            lps[i] = previousLen
         }
 
-        return s.substring(dp.last()).reversed() + s
+        return lps
     }
 }
