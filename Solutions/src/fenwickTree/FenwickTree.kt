@@ -1,4 +1,4 @@
-package util
+package fenwickTree
 
 class FenwickTree(val size: Int) {
     // Fenwick tree array is 1 indexed

@@ -1,6 +1,6 @@
 package solutions.`307`
 
-import util.FenwickTree
+import fenwickTree.FenwickTree
 
 class NumArray(val nums: IntArray) {
     var bit: FenwickTree = FenwickTree(nums.size)

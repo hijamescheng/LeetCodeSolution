@@ -1,6 +1,6 @@
-package util
+package trie
 
-import java.time.chrono.IsoEra
+import kotlin.text.iterator
 
 /**
  * Initiate a Trie time complexity O(S) where S equals to the total length
