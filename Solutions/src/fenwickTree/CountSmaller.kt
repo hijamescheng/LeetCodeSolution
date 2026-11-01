@@ -1,6 +1,6 @@
-package classic
+package fenwickTree
 
-class Solution {
+class CountSmaller {
     // Learn how to use binary index tree to count number of occurrence of numbers dynamically
     // Leetcode #315
     fun countSmaller(nums: IntArray): List<Int> {

@@ -1,5 +1,7 @@
 package solutions.`2`
 
+import util.ListNode
+
 /**
  * Example:
  * var li = ListNode(5)
@@ -12,7 +14,7 @@ package solutions.`2`
 class Solution {
     fun addTwoNumbers(l1: ListNode?, l2: ListNode?): ListNode? {
         val head = ListNode(0)
-        var curr : ListNode? = head
+        var curr: ListNode? = head
 
         var p1 = l1
         var p2 = l2
@@ -30,8 +32,4 @@ class Solution {
 
         return head.next
     }
-}
-
-class ListNode(var `val`: Int) {
-    var next: ListNode? = null
 }
