@@ -18,6 +18,9 @@ class KMP {
 
             if (j == pattern.length) {
                 return i - pattern.length + 1
+                // If need to find all occurrences
+                // result.add(i - j + 1) - record the start index of an occurrence
+                // j = lsp[j - 1] // reset j value to continue look for more occurrences
             }
         }
 
@@ -27,7 +30,7 @@ class KMP {
     fun buildLSP(pattern: String): IntArray {
         val lps = IntArray(pattern.length) { 0 }
         var j = 0
-        for (i in 0 until pattern.length) {
+        for (i in 1 until pattern.length) {
             while (j > 0 && pattern[j] != pattern[i]) {
                 j = lps[j - 1]
             }
