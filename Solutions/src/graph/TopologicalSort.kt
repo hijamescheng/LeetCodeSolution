@@ -1,5 +1,7 @@
 package graph
 
+import java.util.LinkedList
+
 /**
  * Kahn's algorithm (BFS) for topological sorting
  * Time complexity  O(V+E)
@@ -7,44 +9,36 @@ package graph
  */
 class TopologicalSort {
 
-    fun topologicalSort(
-        n: Int,
-        edges: Array<IntArray>
-    ): List<Int> {
-        val adj = Array(n) { mutableListOf<Int>() }
-        val indegree = IntArray(n)
-        
-        // Build graph
-        for ((from, to) in edges) {
-            adj[from].add(to)
-            indegree[to]++
+    fun canFinish(numCourses: Int, prerequisites: Array<IntArray>): Boolean {
+        // preCount[i] -> prerequisites count for course i
+        val preCount = IntArray(numCourses)
+        // pre -> courses (list of courses depended on it)
+        val adj = Array(numCourses) { mutableListOf<Int>() }
+        val queue = LinkedList<Int>()
+
+        for (pre in prerequisites) {
+            val prerequisite = pre[1]
+            val course = pre[0]
+            preCount[course] ++
+            adj[prerequisite].add(course)
         }
 
-        val queue = ArrayDeque<Int>()
-
-        // Start with nodes having no prerequisites
-        for (i in 0 until n) {
-            if (indegree[i] == 0) {
-                queue.addLast(i)
-            }
+        var numOfCoursesFinished = 0
+        for (i in 0 until preCount.size) {
+            if (preCount[i] == 0) queue.add(i)
         }
 
-        val result = mutableListOf<Int>()
+        if (queue.isEmpty()) return false
 
         while (queue.isNotEmpty()) {
-            val node = queue.removeFirst()
-            result.add(node)
-
-            for (next in adj[node]) {
-                indegree[next]--
-
-                if (indegree[next] == 0) {
-                    queue.addLast(next)
-                }
+            val current = queue.removeFirst()
+            numOfCoursesFinished ++
+            adj[current].forEach { neighbour ->
+                preCount[neighbour] --
+                if (preCount[neighbour] == 0) queue.addLast(neighbour)
             }
         }
 
-        // Cycle detected
-        return if (result.size == n) result else emptyList()
+        return numOfCoursesFinished == numCourses
     }
 }
