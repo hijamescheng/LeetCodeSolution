@@ -29,3 +29,20 @@ class MedianFinder {
         }
     }
 }
+
+fun frequencySort(s: String): String {
+    val pq = PriorityQueue<Pair<Int, Char>>(compareBy { it.first })
+    val map = mutableMapOf<Char, Int>()
+    for (c in s) {
+        val freq = map.getOrDefault(c, 0) + 1
+        map[c] = freq
+    }
+    for (entry in map.entries) {
+        pq.offer(entry.value to entry.key)
+    }
+    val stringBuffer = StringBuffer("")
+    while (pq.isNotEmpty()) {
+        stringBuffer.append(pq.poll().second)
+    }
+    return stringBuffer.toString()
+}
