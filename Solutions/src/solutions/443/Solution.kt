@@ -1,6 +1,7 @@
 package solutions.`443`
 
 class Solution {
+    // Tow pointer solution
     fun compress(chars: CharArray): Int {
         var write = 0 // Pointer for where to write in the array
         var read = 0  // Pointer for scanning the array
@@ -25,6 +26,7 @@ class Solution {
                 }
             }
         }
+        val list = (0 until 10)
 
         return write
     }
